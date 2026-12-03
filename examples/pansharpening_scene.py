@@ -1,11 +1,5 @@
 """Pansharpening por tiles a partir da pasta de uma cena CBERS."""
-import sys
 from pathlib import Path
-
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
 
 from utils.definir_tile import definir_tamanho_tile
 from utils.example_inputs import require_directory, require_files
@@ -18,31 +12,49 @@ def _pan_path(scene_directory):
 
 
 def run(scene_directory=None):
+    try:
+        return pansharpening_scene(scene_directory)
+    except (FileNotFoundError, ValueError) as error:
+        print(error)
+        return None
+
+
+def pansharpening_scene(scene_directory=None):
     """Gera PANSHARP usando a PAN da cena e o TRUE_COLOR ja' composto.
 
     Exemplo:
-        python run_example.py example_pansharpening_tiles ./images/CENA
+        python run.py pansharpening_scene ./images/CENA
     """
     if scene_directory is None:
         raise ValueError(
             "Informe a pasta da cena. Exemplo:\n"
-            "python run_example.py example_pansharpening_tiles "
+            "python run.py pansharpening_scene "
             "./images/CBERS4A_WPM19513820250609ETC2"
         )
 
     scene_dir = Path(scene_directory).expanduser()
-    require_directory("example_pansharpening_tiles", scene_dir)
+    require_directory("pansharpening_scene", scene_dir)
 
     scene_id = scene_dir.name
     pan_path = _pan_path(scene_dir)
     rgb_path = scene_dir / f"TRUE_COLOR_{scene_id}.tif"
+
+    if not rgb_path.is_file():
+        raise FileNotFoundError(
+            "O exemplo 'pansharpening_scene' foi interrompido porque falta a "
+            "composicao RGB da cena:\n"
+            f"- {rgb_path}\n\n"
+            "Antes do pansharpening, gere a composicao RGB com:\n"
+            f"python run.py example_rgb {scene_dir}"
+        )
+
     require_files(
-        "example_pansharpening_tiles",
-        [rgb_path, pan_path],
+        "pansharpening_scene",
+        [pan_path],
     )
 
-    output_path = PROJECT_ROOT / "images" / f"PANSHARP_{scene_id}.tif"
-    temp_dir = PROJECT_ROOT / "images" / "pansharpening_tiles_temp"
+    output_path = Path("images") / f"PANSHARP_{scene_id}.tif"
+    temp_dir = Path("images") / "pansharpening_tiles_temp"
     tile_size = definir_tamanho_tile()
 
     print(f"[*] TRUE_COLOR: {rgb_path}")
@@ -60,4 +72,4 @@ def run(scene_directory=None):
 
 
 if __name__ == "__main__":
-    run(sys.argv[1] if len(sys.argv) > 1 else None)
+    run()
