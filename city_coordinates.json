@@ -181,7 +181,7 @@
         "east": -40.3727,
         "north": -20.4593
     },
-    "GUAC": {
+    "GUI": {
         "city": "Guaçuí",
         "west": -41.8497,
         "south": -20.9433,
@@ -202,7 +202,7 @@
         "east": -40.346,
         "north": -19.746
     },
-    "IBIT": {
+    "IBT": {
         "city": "Ibitirama",
         "west": -41.804,
         "south": -20.6645,
@@ -230,14 +230,14 @@
         "east": -40.7561,
         "north": -19.5595
     },
-    "ITAP": {
+    "ITP": {
         "city": "Itapemirim",
         "west": -41.1199,
         "south": -21.1107,
         "east": -40.7517,
         "north": -20.8657
     },
-    "ITAR": {
+    "ITR": {
         "city": "Itarana",
         "west": -40.9705,
         "south": -20.0745,
@@ -307,7 +307,7 @@
         "east": -40.6221,
         "north": -20.3432
     },
-    "MARI": {
+    "MAI": {
         "city": "Marilândia",
         "west": -40.6415,
         "south": -19.5426,
