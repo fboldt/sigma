@@ -6,6 +6,5 @@ def list_cities():
     with open('city_coordinates.json', encoding='utf-8') as f:
         cities = json.load(f)
 
-    for city_code, city_info in cities.items():
+    for city_code, city_info in sorted(cities.items()):
         print(f"{city_code}: {city_info['city']}")
-        print()
