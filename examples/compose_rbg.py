@@ -11,13 +11,44 @@ from utils.example_inputs import require_directory, require_files
 
 DOWNLOAD_COMMAND = "python run.py download_scene"
 USAGE_COMMAND = "python run.py example_rgb ./images/NOME_DA_CENA"
+IMAGES_DIR = Path(__file__).resolve().parent.parent / "images"
+
+
+def list_downloaded_scenes(images_dir=IMAGES_DIR):
+    """Lista cenas baixadas que possuem ao menos uma banda GeoTIFF."""
+    scenes = []
+    for scene_dir in sorted(Path(images_dir).iterdir()) if Path(images_dir).is_dir() else []:
+        if not scene_dir.is_dir():
+            continue
+        bands = sorted(
+            f"BAND{path.name.rsplit('BAND', 1)[-1].split('.', 1)[0]}"
+            for path in scene_dir.glob("*_BAND*.tif")
+        )
+        if bands:
+            scenes.append((scene_dir, bands))
+    return scenes
+
 
 def run(images_dir=None):
     if images_dir is None:
-        print("Informe a pasta com as imagens.")
-        print(f"Para baixar uma cena de teste, execute na raiz do projeto: {DOWNLOAD_COMMAND}")
-        print(f"Depois, execute o exemplo informando a pasta da cena: {USAGE_COMMAND}")
-        return
+        scenes = list_downloaded_scenes()
+        if not scenes:
+            print(f"Nenhuma cena com bandas foi encontrada em {IMAGES_DIR}.")
+            print("Para baixar uma cena de exemplo, execute na raiz do projeto:")
+            print(f"  {DOWNLOAD_COMMAND} VIX rgb")
+            print("Depois, execute novamente para selecionar a cena baixada:")
+            print("  python run.py example_rgb")
+            return
+
+        print("Cenas baixadas disponíveis:")
+        for index, (scene_dir, bands) in enumerate(scenes, start=1):
+            print(f"  {index}. {scene_dir.name} (bandas: {', '.join(bands)})")
+        try:
+            selection = input("Digite o número da cena para gerar o RGB: ").strip()
+            images_dir = scenes[int(selection) - 1][0]
+        except (ValueError, IndexError):
+            print("Seleção inválida. Execute novamente e escolha um número da lista.")
+            return
 
     try:
         return example_rgb(images_dir)
