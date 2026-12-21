@@ -5,6 +5,7 @@ Central catalog of available example modules.
 Each entry maps a string key to its corresponding example implementation.
 """
 from examples import (
+    compose_rbg,
     download_and_compose_scene,
     download_scene,
     echo,
@@ -15,7 +16,6 @@ from examples import (
     sum,
     example_download_and_rgb_es,
     example_mosaic,
-    example_rgb,
     example_workflow,
     list_cities
 )
@@ -31,7 +31,7 @@ available_examples = {
     "example_download_and_rgb_es": example_download_and_rgb_es,
     "example_mosaic": example_mosaic,
     "image_piramide": image_piramide,
-    "image_rgb": example_rgb,
+    "compose_rgb": compose_rbg,
     "pansharpening_scene": pansharpening_scene,
     "example_workflow": example_workflow,
 
